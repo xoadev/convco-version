@@ -7,6 +7,14 @@ ARCH=$(uname -m)
 CACHE_DIR="${RUNNER_TEMP:-/tmp}/convco-cache"
 BIN_DIR="${RUNNER_TEMP:-/tmp}/convco-bin"
 
+# A runner that brings this convco, as XOA's do from acaixa's catalog, which pins it by its sha256, runs its own:
+# nothing is downloaded. A convco-sha256 asks for that asset, so it is downloaded and checked all the same.
+if [ -z "${CONVCO_SHA256:-}" ] && [ "$(convco --version 2>/dev/null)" = "convco $CONVCO_VERSION" ]; then
+  echo "Using the runner's convco $CONVCO_VERSION"
+  echo "cache-hit=false" >>"$GITHUB_OUTPUT"
+  exit 0
+fi
+
 # convco 0.6 published a zip per OS; from 0.7 on, a tar.gz per target.
 case "$CONVCO_VERSION" in
   0.6.*)

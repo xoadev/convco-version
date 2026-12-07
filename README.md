@@ -51,7 +51,7 @@ Available on the [GitHub Marketplace](https://github.com/marketplace/actions/con
   with:
     fetch-depth: 0
 
-- uses: xoadev/convco-version@v1.1.0
+- uses: xoadev/convco-version@v1.2.0
   id: version
 
 - run: echo "Next version is $NEXT_VERSION"
@@ -105,7 +105,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: xoadev/convco-version@v1.1.0
+      - uses: xoadev/convco-version@v1.2.0
         id: version
 
       - name: Create Release
@@ -141,7 +141,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: xoadev/convco-version@v1.1.0
+      - uses: xoadev/convco-version@v1.2.0
         id: version
 
       - name: Build
@@ -155,7 +155,7 @@ jobs:
 ### Force bump type
 
 ```yaml
-- uses: xoadev/convco-version@v1.1.0
+- uses: xoadev/convco-version@v1.2.0
   id: version
   with:
     bump-type: major # Force a major release regardless of commits
@@ -194,7 +194,7 @@ paths are considered when calculating the next version.
 
 ```yaml
 # packages/core, tagged core-v1.0.0, core-v1.1.0…
-- uses: xoadev/convco-version@v1.1.0
+- uses: xoadev/convco-version@v1.2.0
   with:
     paths: "packages/core"
     tag-prefix: "core-v"
@@ -207,7 +207,7 @@ tag.
 
 ```yaml
 # packages/web and packages/shared
-- uses: xoadev/convco-version@v1.1.0
+- uses: xoadev/convco-version@v1.2.0
   with:
     paths: "packages/web,packages/shared"
     tag-prefix: "web-v"
@@ -220,7 +220,7 @@ Commits touching either path are considered together.
 Use `working-directory` to run convco from a subdirectory that has its own `.versionrc`:
 
 ```yaml
-- uses: xoadev/convco-version@v1.1.0
+- uses: xoadev/convco-version@v1.2.0
   with:
     working-directory: "packages/core"
     paths: "packages/core"
@@ -252,7 +252,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: xoadev/convco-version@v1.1.0
+      - uses: xoadev/convco-version@v1.2.0
         id: version
         with:
           paths: packages/${{ matrix.package }}
@@ -312,7 +312,8 @@ made of plain Bash, so it starts in seconds:
    Actions cache.
 2. **Install** ([`src/install.sh`](src/install.sh)): the archive is downloaded from convco's GitHub
    release if it isn't cached, checked against its sha256, and only then unpacked and put on the
-   `PATH`.
+   `PATH`. A runner that already has convco at `convco-version` on its `PATH`, as XOA's runners do
+   from acaixa's catalog, uses it and downloads nothing, unless `convco-sha256` asks for that asset.
 3. **Calculate** ([`src/calculate.sh`](src/calculate.sh)): convco reads the tags and commits to find
    the current version, the next one, the bump type and the changelog, which become the step's
    outputs.
@@ -326,7 +327,7 @@ made of plain Bash, so it starts in seconds:
 - **Pinned dependencies.** The actions this action uses are pinned by commit SHA, so pinning this
   action pins everything it runs.
 - **Pin it yourself.** For the strongest guarantee, reference this action by commit SHA with the
-  version in a comment (`xoadev/convco-version@<sha> # v1.1.0`) and let
+  version in a comment (`xoadev/convco-version@<sha> # v1.2.0`) and let
   [Dependabot](https://docs.github.com/code-security/dependabot) keep it up to date.
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
