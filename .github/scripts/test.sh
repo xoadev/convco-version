@@ -177,6 +177,19 @@ commit "fix: something broken"
 calculate
 expect next-version 1.0.1
 
+CASE="the runner's convco, at the version asked, is used as it is"
+RUNNER="$WORK/runner-bin"
+mkdir -p "$RUNNER"
+printf '#!/bin/sh\necho "convco 0.7.2"\n' >"$RUNNER/convco"
+chmod +x "$RUNNER/convco"
+rm -rf "$RUNNER_TEMP/convco-cache"
+PATH="$RUNNER:$PATH" install 0.7.2
+[ ! -s "$GITHUB_PATH" ] || fail "install.sh put another convco on the PATH"
+! compgen -G "$RUNNER_TEMP/convco-cache/*" >/dev/null || fail "install.sh downloaded convco"
+CASE="the runner's convco, at another version, is not"
+PATH="$RUNNER:$PATH" install 0.6.3
+[ -s "$GITHUB_PATH" ] || fail "install.sh used the runner's convco 0.7.2 for 0.6.3"
+
 # Last: a mismatching checksum also deletes the cached archive.
 CASE="a download that doesn't match its checksum is refused"
 if install 0.7.2 0000000000000000000000000000000000000000000000000000000000000000 2>/dev/null; then

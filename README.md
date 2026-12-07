@@ -312,7 +312,8 @@ made of plain Bash, so it starts in seconds:
    Actions cache.
 2. **Install** ([`src/install.sh`](src/install.sh)): the archive is downloaded from convco's GitHub
    release if it isn't cached, checked against its sha256, and only then unpacked and put on the
-   `PATH`.
+   `PATH`. A runner that already has convco at `convco-version` on its `PATH`, as XOA's runners do
+   from acaixa's catalog, uses it and downloads nothing, unless `convco-sha256` asks for that asset.
 3. **Calculate** ([`src/calculate.sh`](src/calculate.sh)): convco reads the tags and commits to find
    the current version, the next one, the bump type and the changelog, which become the step's
    outputs.
