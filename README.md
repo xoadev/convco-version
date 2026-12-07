@@ -51,7 +51,7 @@ Available on the [GitHub Marketplace](https://github.com/marketplace/actions/con
   with:
     fetch-depth: 0
 
-- uses: xoadev/convco-version@v1.1.0
+- uses: xoadev/convco-version@v1.2.0
   id: version
 
 - run: echo "Next version is $NEXT_VERSION"
@@ -105,7 +105,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: xoadev/convco-version@v1.1.0
+      - uses: xoadev/convco-version@v1.2.0
         id: version
 
       - name: Create Release
@@ -141,7 +141,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: xoadev/convco-version@v1.1.0
+      - uses: xoadev/convco-version@v1.2.0
         id: version
 
       - name: Build
@@ -155,7 +155,7 @@ jobs:
 ### Force bump type
 
 ```yaml
-- uses: xoadev/convco-version@v1.1.0
+- uses: xoadev/convco-version@v1.2.0
   id: version
   with:
     bump-type: major # Force a major release regardless of commits
@@ -194,7 +194,7 @@ paths are considered when calculating the next version.
 
 ```yaml
 # packages/core, tagged core-v1.0.0, core-v1.1.0…
-- uses: xoadev/convco-version@v1.1.0
+- uses: xoadev/convco-version@v1.2.0
   with:
     paths: "packages/core"
     tag-prefix: "core-v"
@@ -207,7 +207,7 @@ tag.
 
 ```yaml
 # packages/web and packages/shared
-- uses: xoadev/convco-version@v1.1.0
+- uses: xoadev/convco-version@v1.2.0
   with:
     paths: "packages/web,packages/shared"
     tag-prefix: "web-v"
@@ -220,7 +220,7 @@ Commits touching either path are considered together.
 Use `working-directory` to run convco from a subdirectory that has its own `.versionrc`:
 
 ```yaml
-- uses: xoadev/convco-version@v1.1.0
+- uses: xoadev/convco-version@v1.2.0
   with:
     working-directory: "packages/core"
     paths: "packages/core"
@@ -252,7 +252,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: xoadev/convco-version@v1.1.0
+      - uses: xoadev/convco-version@v1.2.0
         id: version
         with:
           paths: packages/${{ matrix.package }}
