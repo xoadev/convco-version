@@ -327,7 +327,7 @@ made of plain Bash, so it starts in seconds:
 - **Pinned dependencies.** The actions this action uses are pinned by commit SHA, so pinning this
   action pins everything it runs.
 - **Pin it yourself.** For the strongest guarantee, reference this action by commit SHA with the
-  version in a comment (`xoadev/convco-version@<sha> # v1.1.0`) and let
+  version in a comment (`xoadev/convco-version@<sha> # v1.2.0`) and let
   [Dependabot](https://docs.github.com/code-security/dependabot) keep it up to date.
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
