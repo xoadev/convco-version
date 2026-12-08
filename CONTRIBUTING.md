@@ -51,9 +51,11 @@ xoa-base's linters action. shfmt follows [`.editorconfig`](.editorconfig), and z
 
 - Pin every dependency, action and tool to a full version (`actions/checkout@v7.0.1`, never `@v7` or
   `@latest`).
+
 - Actions are pinned by commit SHA with the version in a comment.
   [Dependabot](.github/dependabot.yml) keeps them, xoa-base's commit included, up to date, and
   [Renovate](renovate.json) keeps convco's default version up to date.
+
 - A new convco version needs the sha256 of each of its assets in [`src/install.sh`](src/install.sh),
   as GitHub reports them for the release:
 
