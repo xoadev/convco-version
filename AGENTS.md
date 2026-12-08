@@ -10,6 +10,15 @@ specific.
   what is published only grows: its inputs, outputs and behaviour are added to, never removed or
   renamed.
 
+## Releasing
+
+- **Published by hand, an exception to releasing from CI**: release-draft.yml keeps the next
+  version's draft, and a person publishes it in GitHub's web UI, ticking "Publish this Action to the
+  GitHub Marketplace", which is how the listing is kept; publishing through the API, as xoa-base's
+  `release.yml` does, is not known to keep it. Before publishing, check that the draft's commit
+  (`gh release view vX.Y.Z --json targetCommitish`) is `main`'s and that its CI is green. Move to
+  CI once publishing through the API is shown to keep the Marketplace listing.
+
 ## Versioning
 
 - In `action.yml`, actions are pinned by commit SHA too: a workflow that pins this action by SHA
