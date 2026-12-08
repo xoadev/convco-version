@@ -11,6 +11,10 @@ updates:
     commit-message:
       prefix: ci
       include: scope
+    # A dependency goes to the first group it matches: xoa-base's commit moves in a pull request of its own, as the
+    # Makefile reads it from the workflows and its linters may ask for changes.
     groups:
+      xoa-base:
+        patterns: ["xoadev/xoa-base*"]
       github-actions:
         patterns: ["*"]
