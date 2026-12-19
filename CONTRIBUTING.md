@@ -44,9 +44,9 @@ purpose: the integration tests are the source of truth.
 what each target checks. The linters come from
 [xoa-base](https://github.com/xoadev/xoa-base/tree/main/lint), at the commit the workflows name, and
 need their tools on your `PATH` (each target says which one is missing, and `ACAIXA_RUNNERS=` skips
-`acaixa-lint` where acaixa is not); CI runs on acaixa's runners, which bring them. shfmt follows
-[`.editorconfig`](.editorconfig), and zizmor
-[`.github/zizmor.yml`](.github/zizmor.yml).
+`acaixa-lint` where acaixa is not). CI runs them on acaixa's runners, which bring them; a fork's
+pull request runs on GitHub's, without them, so its CI runs `make test` alone. shfmt follows
+[`.editorconfig`](.editorconfig), and zizmor [`.github/zizmor.yml`](.github/zizmor.yml).
 
 ## Dependencies
 
