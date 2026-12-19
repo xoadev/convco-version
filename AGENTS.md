@@ -1,6 +1,6 @@
 # convco-version
 
-A public GitHub Action that says the current and next semantic version, the bump and the changelog
+A public GitHub Action that says the current and next semantic version; the bump and the changelog
 from Conventional Commits, with convco.
 
 **In production**: other repositories use its tagged releases, so its inputs, outputs and behaviour
