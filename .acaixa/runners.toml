@@ -60,6 +60,7 @@ header = "Authorization"
 prefix = "Bearer "
 placeholder = "placeholder"
 branches = ["main"]
+signature = "acaixa-sig-v1:XMhArMbiIz-YcehkI22QNPivXud3IPbMmDOwXDbqB0k.ofSVkQyoTXP7vFlEIX1JtL6ZwWYnMKz_Mi2FIXMWZcXuFRYWY-RErLc8NbqzsAnRElVCeXiM5lSOWkwOWTDpBQ"
 
 # The agent's GitHub in this repository, as the App xoa-obradoiro: code, workflows, PRs and issues, and Actions and
 # its checks and statuses to read.
@@ -73,6 +74,7 @@ repositories = ["convco-version"]
 permissions = { actions = "read", checks = "read", contents = "write", issues = "write", pull_requests = "write", statuses = "read", workflows = "write" }
 placeholder = "ghs_agent_placeholder"
 branches = ["main"]
+signature = "acaixa-sig-v1:XMhArMbiIz-YcehkI22QNPivXud3IPbMmDOwXDbqB0k.P_n92TscFEX3-PPgSfodq9QP2zAJtr9hr1bS4s-7Z4UqPWY3kT6F8pLGsDZ31illUHw4CMkRfUw1zE9pMwwUDg"
 
 # xoa-obradoiro, read-only: the role and the rules the agent works by.
 [credentials.obradoiro]
@@ -85,6 +87,7 @@ repositories = ["xoa-obradoiro"]
 permissions = { contents = "read" }
 placeholder = "ghs_obradoiro_read_placeholder"
 branches = ["main"]
+signature = "acaixa-sig-v1:XMhArMbiIz-YcehkI22QNPivXud3IPbMmDOwXDbqB0k.IRvgoRPc-wxs-rx6z8Z2e6Vz_kmtBEDPUAcKAMuHqWSEVQuSaourXIoc8HChZicqbgF2SFtHfQTTacKb10PKDg"
 
 [network]
 allow = [
