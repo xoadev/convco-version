@@ -17,30 +17,29 @@ concurrency:
 jobs:
   check:
     name: Check
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'xoa-1g-1cpu' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      # The linters come with xoa-base's action, which needs Go.
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version: 1.27.2
-          cache: false
-      - uses: xoadev/xoa-base/.github/actions/linters@4c9cf7323d18be31092f8f5232303ac010fd5b73 # v0.4.2
-
       - name: Run make check
+        if: ${{ !github.event.pull_request.head.repo.fork }}
         # -k: one red check does not hide what the others find.
         run: make -k check
         env:
           # zizmor's online audits (impostor commits, known vulnerable actions) read the API with it.
           GH_TOKEN: ${{ github.token }}
 
+      # The linters come with acaixa's runners alone.
+      - name: The tests, with no lint
+        if: ${{ github.event.pull_request.head.repo.fork }}
+        run: make test
+
   commits:
     name: Conventional Commits
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'xoa-1g-1cpu' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -65,7 +64,7 @@ jobs:
   readme-version:
     name: README examples use the released version
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || 'xoa-1g-1cpu' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

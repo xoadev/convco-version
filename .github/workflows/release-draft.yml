@@ -12,7 +12,7 @@ concurrency:
 jobs:
   draft:
     name: Draft the next release
-    runs-on: ubuntu-latest
+    runs-on: xoa-1g-1cpu
     permissions:
       contents: write
     steps:

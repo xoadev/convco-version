@@ -42,9 +42,10 @@ purpose: the integration tests are the source of truth.
 
 `make check` runs the linters and `make test`, as CI does on every pull request; `make help` says
 what each target checks. The linters come from
-[xoa-base](https://github.com/xoadev/xoa-base/tree/main/lint), at the commit `ci.yml` names, and
-need their tools on your `PATH` (each target says which one is missing); CI installs them with
-xoa-base's linters action. shfmt follows [`.editorconfig`](.editorconfig), and zizmor
+[xoa-base](https://github.com/xoadev/xoa-base/tree/main/lint), at the commit the workflows name, and
+need their tools on your `PATH` (each target says which one is missing, and `ACAIXA_RUNNERS=` skips
+`acaixa-lint` where acaixa is not); CI runs on acaixa's runners, which bring them. shfmt follows
+[`.editorconfig`](.editorconfig), and zizmor
 [`.github/zizmor.yml`](.github/zizmor.yml).
 
 ## Dependencies
