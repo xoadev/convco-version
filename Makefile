@@ -7,7 +7,7 @@ XOA_BASE := $(sort $(shell sed -n 's|.*xoadev/xoa-base/\.github/[^@]*@\([0-9a-f]
 $(if $(XOA_BASE),,$(error no workflow calls xoa-base yet: add the one its README shows first))
 $(if $(filter 1,$(words $(XOA_BASE))),,$(error the workflows call xoa-base at $(XOA_BASE): one commit, in every uses: line))
 include .xoa-base/$(XOA_BASE)/base.mk
-include $(foreach linter,markdown yaml shell actions typos editorconfig,.xoa-base/$(XOA_BASE)/lint/$(linter).mk)
+include $(foreach linter,markdown yaml shell actions acaixa typos editorconfig,.xoa-base/$(XOA_BASE)/lint/$(linter).mk)
 .xoa-base/$(XOA_BASE)/%: .xoa-base/$(XOA_BASE)/.fetched ;
 .xoa-base/$(XOA_BASE)/.fetched:
 	@rm -rf .xoa-base && git init -q $(@D)
@@ -18,7 +18,7 @@ include $(foreach linter,markdown yaml shell actions typos editorconfig,.xoa-bas
 
 check: lint test ## Everything ci.yml runs (`make -k check` to see every failure at once)
 
-lint: md-lint yaml-lint shell-lint actions-lint typos-lint editorconfig-lint ## xoa-base's linters over the whole repository
+lint: md-lint yaml-lint shell-lint actions-lint acaixa-lint typos-lint editorconfig-lint ## xoa-base's linters over the whole repository
 
 format: md-format yaml-format shell-format ## Apply the Markdown's, the YAML's and the scripts' layout
 
